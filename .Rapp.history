@@ -1,0 +1,228 @@
+library("readr") # Charger le package readr, ce package permet de lire un tableau de données sauvegardé comme un fichier csv.#
+library("FactoMineR") # Charger le package FactoMineR pour effectuer une AFC.#
+#
+# -------- Autres libraries pour la visualisation#
+library("gplots")#
+library("factoextra")#
+library("corrplot")
+data <- read_csv('Bullying_2018_unmodified_copy.csv') # Lire le tableau de données.#
+tableaucontingence <- table(data$Felt_lonely, data$Close_friends) # Croiser les deux variables "Felt_lonely" et "Close_friends".#
+tableaucontingence # Visualiser le tableau de contingence obtenu.#
+resultat_afc <- CA(tableaucontingence, graph = FALSE)
+fviz_ca_row(resultat_afc, col.col = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_ca_col(resultat_afc, col.col = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="col", axes=1:2)
+fviz_cos2(resultat_afc, choice="col", axes=1)
+fviz_cos2(resultat_afc, choice="col", axes=2)
+fviz_cos2(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$row$cos2, is.corr=FALSE)
+corrplot(resultat_afc$col$cos2, is.corr=FALSE)
+fviz_ca_biplot(resultat_afc, axes = c(2, 3), #
+               col.row = "#00AFBB", col.col = "#FC4E07", repel = TRUE)
+fviz_contrib(resultat_afc, choice = "row", axes = 1, cumulative = TRUE)
+fviz_contrib(resultat_afc, choice = "col", axes = 1, cumulative = TRUE)
+res.hcpc <- HCPC(resultat_afc, graph = FALSE)
+fviz_cluster(res.hcpc, repel = TRUE, #
+             ellipse.type = "convex", show.clust.cent = TRUE)
+resultat_afc <- CA(tableaucontingence, graph = FALSE)
+res.hcpc <- HCPC(resultat_afc, graph = FALSE)
+viz_cluster(res.hcpc, repel = TRUE, #
+             ellipse.type = "convex", show.clust.cent = TRUE)
+fviz_cluster(res.hcpc, repel = TRUE, #
+             ellipse.type = "convex", show.clust.cent = TRUE)
+fviz_dist(dist(resultat_afc$row$coord), #
+          gradient = list(low = "#00AFBB", mid = "#E7B800", high = "#FC4E07"))
+# Corrélations entre les dimensions#
+corrplot(cor(resultat_afc$eig), is.corr = TRUE, #
+         method = "circle", addCoef.col = "black", tl.col = "black")
+fviz_ca_col(resultat_afc, col.col = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="col", axes=1:2)
+fviz_cos2(resultat_afc, choice="col", axes=1)
+fviz_cos2(resultat_afc, choice="col", axes=2)
+fviz_cos2(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$cos2, is.corr=FALSE)
+fviz_ca_col(resultat_afc, col.col = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="col", axes=1:2)
+fviz_contrib(resultat_afc, choice="col", axes=1)
+fviz_contrib(resultat_afc, choice="col", axes=2)
+fviz_contrib(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$contrib, is.corr=FALSE)
+fviz_ca_biplot(res.ca, #
+               map ="rowprincipal", arrow = c(TRUE, TRUE),#
+               repel = TRUE)
+fviz_ca_biplot(resultat_afc, #
+               map ="rowprincipal", arrow = c(TRUE, TRUE),#
+               repel = TRUE)
+fviz_ca_biplot(resultat_afc, #
+               map ="rowprincipal",#
+               repel = TRUE)
+fviz_ca_biplot(resultat_afc, #
+               map ="rowprincipal", arrow = c(TRUE, TRUE),#
+               repel = TRUE)
+fviz_ca_col(resultat_afc, col.col = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="col", axes=1:2)
+fviz_contrib(resultat_afc, choice="col", axes=1)
+fviz_contrib(resultat_afc, choice="col", axes=2)
+fviz_contrib(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$contrib, is.corr=FALSE)
+fviz_ca_biplot(resultat_afc, #
+               map ="rowprincipal", arrow = c(TRUE, TRUE),#
+               repel = TRUE)
+fviz_ca_biplot(resultat_afc, map ="rowprincipal", arrow = c(TRUE, TRUE), repel = TRUE)
+library("readr") # Charger le package readr, ce package permet de lire un tableau de données sauvegardé comme un fichier csv.
+data <- read_csv('Bullying_2018.csv') # Lire le tableau de données.
+library("readr") # Charger le package readr, ce package permet de lire un tableau de données sauvegardé comme un fichier csv.
+library("FactoMineR") # Charger le package FactoMineR pour effectuer une AFC.
+data <- read_csv('Bullying_2018.csv') # Lire le tableau de données.
+tableaucontingence <- table(data$Felt_lonely, data$Close_friends) # Croiser les deux variables "Felt_lonely" et "Close_friends".
+tableaucontingence # Visualiser le tableau de contingence obtenu.
+resultat_afc <- CA(tableaucontingence, graph = FALSE)
+summary(resultat_afc) # Pour avoir le résultat du test de khi-deux, les valeurs propres ainsi que la projection des profils lignes et colonnes.
+plot(resultat_afc) # Visualiser la projection des profils lignes et des profils colonnes dans un sous-espace de dimension 2.
+library(FactoMineR) #
+library(factoextra)
+library(tidyverse)#
+library("readr")
+data <- read.csv("Bullying_2018.csv", header = TRUE, sep = ",") #
+head(data)  # Aperçu des données
+data_disj <- fastDummies::dummy_cols(data, remove_first_dummy = TRUE)
+install.packages("fastDummies")
+data_disj <- fastDummies::dummy_cols(data, remove_first_dummy = TRUE)
+install.packages("stringi")
+data_disj <- fastDummies::dummy_cols(data, remove_first_dummy = TRUE)
+head(data_disj)
+afcm <- MCA(data, graph = TRUE)
+afcm <- MCA(data_disj, graph = TRUE)
+data <- read.csv("Bullying_2018.csv", header = TRUE, sep = ",")
+head(data)  # Aperçu des données
+data_disj <- fastDummies::dummy_cols(data, remove_first_dummy = TRUE)
+head(data_disj)
+afcm <- MCA(data_disj, graph = TRUE)
+str(data_disj)  # Vérifiez les types de données
+head(data_disj)  # Aperçu des données
+library(FactoMineR)
+library(factoextra)
+data <- read.csv("Bullying_2018.csv", sep=",", header=TRUE)
+head(data)
+data <- subset(data, select = -record)
+data <- subset(data, select = -ob)
+data <- subset(data, select = -misses)
+data <- subset(data, select = -lonely)
+data <- subset(data, select = -fight)
+data <- subset(data, select = -attacked)
+library("readr") # Charger le package readr, ce package permet de lire un tableau de données sauvegardé comme un fichier csv.
+library("FactoMineR") # Charger le package FactoMineR pour effectuer une AFC.
+library("gplots")
+library("factoextra")
+library("corrplot")
+data <- read_csv('Bullying_2018.csv') # Lire le tableau de données.
+tableaucontingence <- table(data$Felt_lonely, data$Close_friends) # Croiser les deux variables "Felt_lonely" et "Close_friends".
+tableaucontingence # Visualiser le tableau de contingence obtenu.
+resultat_afc <- CA(tableaucontingence, graph = FALSE)
+summary(resultat_afc) # Pour avoir le résultat du test de khi-deux, les valeurs propres ainsi que la projection des profils lignes et colonnes.
+resultat_afc$call$marge.row # Poids des profils lignes.
+resultat_afc$call$marge.col # Poids des profils colonnes.
+plot(resultat_afc) # Visualiser la projection des profils lignes et des profils colonnes dans un sous-espace de dimension 2.
+dt <- as.table(as.matrix(tableaucontingence))
+balloonplot(t(dt), main="Degré de solitude VS Nombre d'amis proches", xlab="Nbr d'amis proches", ylab="Degré de solitude", label = FALSE)
+fviz_screeplot(resultat_afc, addlabels = TRUE)
+fviz_ca_row(resultat_afc, col.row = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="row", axes=1:2)
+fviz_cos2(resultat_afc, choice="row", axes=1)
+fviz_cos2(resultat_afc, choice="row", axes=2)
+fviz_cos2(resultat_afc, choice="row", axes=3)
+corrplot(resultat_afc$row$cos2, is.corr=FALSE)
+fviz_ca_row(resultat_afc, col.row = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="row", axes=1:2)
+fviz_contrib(resultat_afc, choice="row", axes=1)
+fviz_contrib(resultat_afc, choice="row", axes=2)
+fviz_contrib(resultat_afc, choice="row", axes=3)
+corrplot(resultat_afc$row$contrib, is.corr=FALSE)
+fviz_ca_col(resultat_afc, col.col = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="col", axes=1:2)
+fviz_cos2(resultat_afc, choice="col", axes=1)
+fviz_cos2(resultat_afc, choice="col", axes=2)
+fviz_cos2(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$cos2, is.corr=FALSE)
+fviz_ca_col(resultat_afc, col.col = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="col", axes=1:2)
+fviz_contrib(resultat_afc, choice="col", axes=1)
+fviz_contrib(resultat_afc, choice="col", axes=2)
+fviz_contrib(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$contrib, is.corr=FALSE)
+fviz_ca_biplot(resultat_afc, map ="rowprincipal", arrow = c(TRUE, TRUE), repel = TRUE)
+fviz_screeplot(resultat_afc, addlabels = TRUE)
+data <- read.csv("Bullying_2018_2.csv", sep=",", header=TRUE)
+library('readcr')
+library('readr')
+data <- read.csv("Bullying_2018_2.csv", sep=",", header=TRUE)
+library(FactoMineR)
+library(factoextra)
+library('readr')
+data <- read.csv("Bullying_2018_2.csv", sep=",", header=TRUE)
+data <- read.csv("Bullying_2018-2.csv", sep=",", header=TRUE)
+head(data)
+data <- subset(data, select = -record)
+data <- subset(data, select = -ob)
+data <- subset(data, select = -misses)
+data <- subset(data, select = -lonely)
+data <- subset(data, select = -fight)
+data <- subset(data, select = -attacked)
+str(data)
+data <- data.frame(lapply(data, as.factor))
+str(data)
+dim(data)
+summary(data)
+data_disjunctive <- tab.disjonctif(data)
+head(data_disjunctive)
+var <- data
+dim(var)
+var <- var[, sapply(var, function(x) length(unique(x)) > 1)] # remove constant columns
+dim(var)
+var <- na.omit(var) # remove rows with null values
+dim(var)
+afcm <- MCA(var,graph=FALSE)
+afcm_result$var$cos2
+afcm$var$cos2
+variable_cos2 <- rowsum(afcm$var$cos2, group = afcm$var$names)
+library("readr") # Charger le package readr, ce package permet de lire un tableau de données sauvegardé comme un fichier csv.
+library("FactoMineR") # Charger le package FactoMineR pour effectuer une AFC.
+library("gplots")
+library("factoextra")
+library("corrplot")
+data <- read_csv('Bullying_2018.csv') # Lire le tableau de données.
+tableaucontingence <- table(data$Felt_lonely, data$Close_friends) # Croiser les deux variables "Felt_lonely" et "Close_friends".
+tableaucontingence # Visualiser le tableau de contingence obtenu.
+resultat_afc <- CA(tableaucontingence, graph = FALSE)
+summary(resultat_afc) # Pour avoir le résultat du test de khi-deux, les valeurs propres ainsi que la projection des profils lignes et colonnes.
+resultat_afc$call$marge.row # Poids des profils lignes.
+resultat_afc$call$marge.col # Poids des profils colonnes.
+plot(resultat_afc) # Visualiser la projection des profils lignes et des profils colonnes dans un sous-espace de dimension 2.
+dt <- as.table(as.matrix(tableaucontingence))
+balloonplot(t(dt), main="Degré de solitude VS Nombre d'amis proches", xlab="Nbr d'amis proches", ylab="Degré de solitude", label = FALSE)
+fviz_screeplot(resultat_afc, addlabels = TRUE)
+fviz_ca_row(resultat_afc, col.row = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="row", axes=1:2)
+fviz_cos2(resultat_afc, choice="row", axes=1)
+fviz_cos2(resultat_afc, choice="row", axes=2)
+fviz_cos2(resultat_afc, choice="row", axes=3)
+corrplot(resultat_afc$row$cos2, is.corr=FALSE)
+fviz_ca_row(resultat_afc, col.row = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="row", axes=1:2)
+fviz_contrib(resultat_afc, choice="row", axes=1)
+fviz_contrib(resultat_afc, choice="row", axes=2)
+fviz_contrib(resultat_afc, choice="row", axes=3)
+corrplot(resultat_afc$row$contrib, is.corr=FALSE)
+fviz_ca_col(resultat_afc, col.col = "cos2", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_cos2(resultat_afc, choice="col", axes=1:2)
+fviz_cos2(resultat_afc, choice="col", axes=1)
+fviz_cos2(resultat_afc, choice="col", axes=2)
+fviz_cos2(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$cos2, is.corr=FALSE)
+fviz_ca_col(resultat_afc, col.col = "contrib", gradient.cols = c("#00AFBB", "#E7B800","#FC4E07"), repel = TRUE)
+fviz_contrib(resultat_afc, choice="col", axes=1:2)
+fviz_contrib(resultat_afc, choice="col", axes=1)
+fviz_contrib(resultat_afc, choice="col", axes=2)
+fviz_contrib(resultat_afc, choice="col", axes=3)
+corrplot(resultat_afc$col$contrib, is.corr=FALSE)
+fviz_ca_biplot(resultat_afc, map ="rowprincipal", arrow = c(TRUE, TRUE), repel = TRUE)
